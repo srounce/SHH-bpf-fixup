@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{ pkgs, perSystem, ... }:
+let
+  udevHidBpfSrc = "${perSystem.self.udev-hid-bpf.dev}/share/udev-hid-bpf/source";
+  udevHidBpfBin = "${perSystem.self.udev-hid-bpf}/bin/udev-hid-bpf";
+in
 pkgs.stdenv.mkDerivation {
   pname = "hid-bpf-SHH-shifter";
   version = "0.0.1";
@@ -18,9 +22,15 @@ pkgs.stdenv.mkDerivation {
 
   dontFixup = true;
 
+  makeFlags = [ "UDEV_HID_BPF_DIR=${udevHidBpfSrc}" ];
+
   installPhase = ''
     runHook preInstall
-    install -Dm644 shh_shifter.bpf.o "$out/lib/firmware/hid/bpf/shh_shifter.bpf.o"
+    make install \
+      UDEV_HID_BPF_DIR=${udevHidBpfSrc} \
+      UDEV_HID_BPF_BIN=${udevHidBpfBin} \
+      DESTDIR=$out \
+      PREFIX=
     runHook postInstall
   '';
 }

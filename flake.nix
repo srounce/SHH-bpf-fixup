@@ -1,8 +1,6 @@
 {
   description = "Simple flake with a devshell";
 
-  inputs.self.submodules = true;
-
   # Add all your dependencies here
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";

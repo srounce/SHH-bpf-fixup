@@ -1,0 +1,5 @@
+# This file is generated from 81-shh-shifter.hwdb.in. Do not edit the installed file by hand.
+
+hid-bpf:hid:b@HID_BPF_BUS@g@HID_BPF_GROUP@v0000@HID_BPF_VID@p0000@HID_BPF_PID@
+  @HID_BPF_HWDB_PREFIX@000=@BPF_OBJECT_FILENAME@
+  .HID_BPF=1

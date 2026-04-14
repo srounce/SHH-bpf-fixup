@@ -4,6 +4,12 @@
 #include <bpf/bpf_tracing.h>
 
 #define RDESC_MAX 4096
+#define SHH_SHIFTER_VENDOR_ID 0x16c0
+#define SHH_SHIFTER_PRODUCT_ID 0x05e1
+
+HID_BPF_CONFIG(
+    HID_DEVICE(BUS_USB, HID_GROUP_GENERIC, SHH_SHIFTER_VENDOR_ID, SHH_SHIFTER_PRODUCT_ID)
+);
 
 static __always_inline bool match_pat(const __u8 *p)
 {
