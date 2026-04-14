@@ -7,13 +7,14 @@ pkgs.stdenv.mkDerivation {
   pname = "hid-bpf-SHH-shifter";
   version = "0.0.1";
 
-  src = ./..;
+  src = ./../..;
 
   nativeBuildInputs = with pkgs; [
     llvmPackages.clang-unwrapped
     libbpf
     gnumake
     pkg-config
+    gettext
   ];
 
   buildInputs = with pkgs; [
@@ -29,6 +30,7 @@ pkgs.stdenv.mkDerivation {
     make install \
       UDEV_HID_BPF_DIR=${udevHidBpfSrc} \
       UDEV_HID_BPF_BIN=${udevHidBpfBin} \
+      BPF_OBJECT_REFERENCE=$out/lib/firmware/hid/bpf/shh_shifter.bpf.o \
       DESTDIR=$out \
       PREFIX=
     runHook postInstall

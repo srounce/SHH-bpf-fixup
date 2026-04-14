@@ -3,7 +3,7 @@ SUBSYSTEM!="hid", GOTO="hid_bpf_end"
 
 # We lookup the hwdb during bind to set the property, but we do not do anything else
 IMPORT{builtin}="hwdb --subsystem=hid --lookup-prefix=hid-bpf:"
-ACTION=="add", ENV{.HID_BPF}=="1", RUN{program}+="@UDEV_HID_BPF_BIN@ add $sys$devpath"
-ACTION=="remove", ENV{.HID_BPF}=="1", RUN{program}+="@UDEV_HID_BPF_BIN@ remove $sys$devpath"
+ACTION=="add", ENV{.HID_BPF}=="1", RUN{program}+="${UDEV_HID_BPF_BIN} add $sys$devpath ${BPF_OBJECT_REFERENCE}"
+ACTION=="remove", ENV{.HID_BPF}=="1", RUN{program}+="${UDEV_HID_BPF_BIN} remove $sys$devpath"
 
 LABEL="hid_bpf_end"
