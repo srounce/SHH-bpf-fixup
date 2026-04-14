@@ -1,0 +1,3 @@
+[submodule "vendor/udev-hid-bpf"]
+	path = vendor/udev-hid-bpf
+	url = https://gitlab.freedesktop.org/libevdev/udev-hid-bpf.git
